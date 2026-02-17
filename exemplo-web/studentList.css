@@ -1,0 +1,44 @@
+/**
+ * Estilos CSS para o componente StudentList
+ */
+.student-card {
+    padding: 1rem;
+    border-left: 4px solid #0070d2;
+    transition: box-shadow 0.2s;
+}
+
+.student-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para badges de faixa */
+.Branca {
+    background-color: #ffffff;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.Amarela {
+    background-color: #ffeb3b;
+    color: #333;
+}
+
+.Verde {
+    background-color: #4caf50;
+    color: #fff;
+}
+
+.Azul {
+    background-color: #2196f3;
+    color: #fff;
+}
+
+.Vermelha {
+    background-color: #f44336;
+    color: #fff;
+}
+
+.Preta {
+    background-color: #212121;
+    color: #fff;
+}

@@ -1,0 +1,40 @@
+{
+  // Configurações para Salesforce/Apex Development
+  "salesforcedx-vscode-apex.enable-semantic-errors": true,
+  "salesforcedx-vscode-apex.advanced.enable-completion-statistics": true,
+  "salesforcedx-vscode-core.telemetry.enabled": false,
+  
+  // Configurações de arquivos
+  "files.exclude": {
+    "**/.sfdx": false,
+    "**/.sf": false
+  },
+  
+  // Configurações de editor para Apex
+  "[apex]": {
+    "editor.defaultFormatter": "salesforce.salesforcedx-vscode-apex",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  },
+  
+  // Configurações para SOQL
+  "[soql]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  
+  // Configurações para Visualforce
+  "[visualforce]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  
+  // Configurações gerais
+  "files.associations": {
+    "*.cls": "apex",
+    "*.trigger": "apex",
+    "*.soql": "soql",
+    "*.vf": "visualforce"
+  }
+}
