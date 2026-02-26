@@ -1,4 +1,4 @@
-# Academia de Taekwondo - App de Cadastro de Alunos
+# Academia de Taekwondo - App de Cadastro de Alunos - ultima atualização hoje 
 
 Aplicativo móvel desenvolvido em React Native com TypeScript para gerenciamento de cadastro de alunos de uma academia de taekwondo. Funciona em dispositivos Android e iOS.
 
