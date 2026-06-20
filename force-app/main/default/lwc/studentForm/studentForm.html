@@ -1,0 +1,66 @@
+<template>
+    <lightning-card title="Cadastro de Aluno" icon-name="standard:contact">
+        
+        <lightning-record-edit-form 
+            object-api-name="Student__c"
+            onsuccess={handleSuccess}
+            onerror={handleError}>
+            
+            <lightning-messages></lightning-messages>
+
+            <div class="slds-grid slds-grid_vertical slds-m-around_medium">
+                
+                <lightning-input-field 
+                    field-name="Name"
+                    required>
+                </lightning-input-field>
+
+                <lightning-input-field 
+                    field-name="Email__c"
+                    required>
+                </lightning-input-field>
+
+                <lightning-input-field 
+                    field-name="Phone__c"
+                    required>
+                </lightning-input-field>
+
+                <lightning-input-field 
+                    field-name="BirthDate__c"
+                    required>
+                </lightning-input-field>
+
+                <lightning-input-field 
+                    field-name="Address__c"
+                    required>
+                </lightning-input-field>
+
+                <lightning-input-field 
+                    field-name="Belt__c"
+                    required>
+                </lightning-input-field>
+
+                <lightning-input-field 
+                    field-name="Notes__c">
+                </lightning-input-field>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button 
+                        type="submit" 
+                        label="Salvar" 
+                        variant="brand"
+                        class="slds-m-right_small">
+                    </lightning-button>
+                    <lightning-button 
+                        label="Cancelar" 
+                        onclick={handleCancel}
+                        variant="neutral">
+                    </lightning-button>
+                </div>
+
+            </div>
+
+        </lightning-record-edit-form>
+
+    </lightning-card>
+</template>

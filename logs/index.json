@@ -1,0 +1,109 @@
+﻿[
+    {
+        "id":  "8b2a2aba",
+        "timestamp":  "2026-06-18 12:34:12",
+        "action":  "CREATE",
+        "author":  "force-app/main/default/lwc/studentForm/",
+        "message":  "LWCs criados: studentList e studentForm",
+        "files":  [
+                      "force-app/main/default/lwc/studentList/"
+                  ]
+    },
+    {
+        "id":  "0f27d8ae",
+        "timestamp":  "2026-06-18 12:34:12",
+        "action":  "CREATE",
+        "author":  "TR TELECOM",
+        "message":  "Objeto customizado Student__c com campos (Email, Phone, BirthDate, Address, Belt, Notes, RegistrationDate)",
+        "files":  [
+                      "force-app/main/default/objects/Student__c/"
+                  ]
+    },
+    {
+        "id":  "a21d7dfb",
+        "timestamp":  "2026-06-18 12:34:13",
+        "action":  "UPDATE",
+        "author":  "TR TELECOM",
+        "message":  "Atualizado exemplo-web/README.md com novos caminhos de deploy",
+        "files":  [
+                      "exemplo-web/README.md"
+                  ]
+    },
+    {
+        "id":  "24c1b3ba",
+        "timestamp":  "2026-06-18 12:34:13",
+        "action":  "UPDATE",
+        "author":  "TR TELECOM",
+        "message":  "Atualizado .gitignore com pastas Salesforce (.sf, .sfdx)",
+        "files":  [
+                      ".gitignore"
+                  ]
+    },
+    {
+        "id":  "281b25f1",
+        "timestamp":  "2026-06-18 12:34:36",
+        "action":  "CREATE",
+        "author":  "TR TELECOM",
+        "message":  "Projeto Salesforce DX criado",
+        "files":  [
+                      "sfdx-project.json",
+                      "config/project-scratch-def.json",
+                      ".forceignore"
+                  ]
+    },
+    {
+        "id":  "df84aa0f",
+        "timestamp":  "2026-06-18 12:34:37",
+        "action":  "CREATE",
+        "author":  "TR TELECOM",
+        "message":  "Classes Apex em force-app",
+        "files":  [
+                      "force-app/main/default/classes/StudentController.cls",
+                      "force-app/main/default/classes/StudentControllerTest.cls",
+                      "force-app/main/default/classes/StudentWebController.cls"
+                  ]
+    },
+    {
+        "id":  "ec239f8d",
+        "timestamp":  "2026-06-18 12:34:37",
+        "action":  "CREATE",
+        "author":  "TR TELECOM",
+        "message":  "Sistema de log criado",
+        "files":  [
+                      "scripts/log-activity.ps1",
+                      "scripts/show-logs.ps1",
+                      "scripts/sf-deploy.ps1",
+                      "logs/README.md"
+                  ]
+    },
+    {
+        "id":  "7deeffa3",
+        "timestamp":  "2026-06-18 12:34:37",
+        "action":  "INSTALL",
+        "author":  "TR TELECOM",
+        "message":  "Salesforce CLI instalado globalmente via npm",
+        "files":  [
+                      "@salesforce/cli"
+                  ]
+    },
+    {
+        "id":  "58ce3aa1",
+        "timestamp":  "2026-06-18 12:34:37",
+        "action":  "INFO",
+        "author":  "TR TELECOM",
+        "message":  "CLI versao 2.139.6 instalada - nenhuma org autenticada ainda",
+        "files":  [
+
+                  ]
+    },
+    {
+        "id":  "2de12cd2",
+        "timestamp":  "2026-06-18 12:34:42",
+        "action":  "ERROR",
+        "author":  "TR TELECOM",
+        "message":  "Falha no deploy: force-app - No default environment found. Use -o or --target-org to specify an environment.",
+        "files":  [
+                      "force-app"
+                  ]
+    }
+]

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captação de Leads | Salesforce</title>
+    <!-- Lightning Design System (SLDS) - CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/design-system/2.15.8/styles/salesforce-lightning-design-system.min.css">
+    <style>
+        body {
+            background: #f3f3f3;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .slds-page-header {
+            background: linear-gradient(135deg, #0176d3 0%, #0d9dda 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .slds-page-header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+        .slds-page-header p {
+            margin: 0.25rem 0 0 0;
+            opacity: 0.95;
+            font-size: 0.875rem;
+        }
+        .container {
+            max-width: 720px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .slds-card {
+            border-radius: 0.25rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.07);
+        }
+        .slds-form-element__label {
+            font-weight: 600;
+            color: #3e3e3c;
+        }
+        .slds-input, .slds-textarea {
+            border-radius: 0.25rem;
+            border: 1px solid #dddbda;
+        }
+        .slds-input:focus, .slds-textarea:focus {
+            border-color: #0176d3;
+            box-shadow: 0 0 3px #0176d3;
+        }
+        .slds-button_brand {
+            background: #0176d3;
+            border-color: #0176d3;
+            border-radius: 0.25rem;
+        }
+        .slds-button_brand:hover {
+            background: #014486;
+            border-color: #014486;
+        }
+        .slds-message_toast.success {
+            background: #2e844a;
+            color: white;
+            border-radius: 0.25rem;
+        }
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo-text svg {
+            width: 28px;
+            height: 28px;
+        }
+    </style>
+</head>
+<body>
+    <header class="slds-page-header" role="banner">
+        <div class="logo-text">
+            <svg viewBox="0 0 52 52" fill="currentColor" aria-hidden="true">
+                <path d="M26 2C12.7 2 2 12.7 2 26s10.7 24 24 24 24-10.7 24-24S39.3 2 26 2zm0 44C14.4 46 4 35.6 4 26S14.4 6 26 6s22 10.4 22 22-10.4 22-22 22z"/>
+                <path d="M26 14c-6.6 0-12 5.4-12 12s5.4 12 12 12 12-5.4 12-12-5.4-12-12-12zm0 20c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/>
+            </svg>
+            <div>
+                <h1>Captação de Leads</h1>
+                <p>Preencha o formulário e nossa equipe entrará em contato.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="slds-card">
+            <div class="slds-card__header slds-grid">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container slds-icon-standard-lead" title="Lead">
+                            <svg class="slds-icon slds-icon_small" aria-hidden="true">
+                                <use xlink:href="#lead-icon"></use>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title slds-truncate">
+                            <span>Novo Lead</span>
+                        </h2>
+                        <p class="slds-text-body_small slds-text-color_weak">Informações de contato e interesse</p>
+                    </div>
+                </header>
+            </div>
+            <div class="slds-card__body slds-card__body_inner">
+                <form id="lead-form" class="slds-form_stacked">
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <!-- Nome -->
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_small">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="nome">Nome completo <abbr class="slds-required" title="obrigatório">*</abbr></label>
+                                <div class="slds-form-element__control">
+                                    <input type="text" id="nome" name="nome" class="slds-input" placeholder="Seu nome" required>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Empresa -->
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_small">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="empresa">Empresa <abbr class="slds-required" title="obrigatório">*</abbr></label>
+                                <div class="slds-form-element__control">
+                                    <input type="text" id="empresa" name="empresa" class="slds-input" placeholder="Nome da empresa" required>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- E-mail -->
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_small">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="email">E-mail <abbr class="slds-required" title="obrigatório">*</abbr></label>
+                                <div class="slds-form-element__control">
+                                    <input type="email" id="email" name="email" class="slds-input" placeholder="seu@email.com" required>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Telefone -->
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_small">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="telefone">Telefone</label>
+                                <div class="slds-form-element__control">
+                                    <input type="tel" id="telefone" name="telefone" class="slds-input" placeholder="(00) 00000-0000">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Origem do lead -->
+                        <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="origem">Como nos encontrou?</label>
+                                <div class="slds-form-element__control">
+                                    <select id="origem" name="origem" class="slds-select">
+                                        <option value="">Selecione...</option>
+                                        <option value="Site">Site</option>
+                                        <option value="Indicacao">Indicação</option>
+                                        <option value="Evento">Evento</option>
+                                        <option value="Redes Sociais">Redes Sociais</option>
+                                        <option value="Outro">Outro</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Comentários -->
+                        <div class="slds-col slds-size_1-of-1 slds-p-bottom_medium">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="comentarios">Comentários ou interesse</label>
+                                <div class="slds-form-element__control">
+                                    <textarea id="comentarios" name="comentarios" class="slds-textarea" rows="4" placeholder="Descreva brevemente seu interesse ou dúvida..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-m-top_medium slds-clearfix">
+                        <button type="submit" class="slds-button slds-button_brand slds-m-right_small">
+                            Enviar lead
+                        </button>
+                        <button type="reset" class="slds-button slds-button_neutral">
+                            Limpar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </article>
+
+        <div id="toast" class="slds-m-top_medium" role="status" aria-live="polite" hidden>
+            <div class="slds-message slds-message_toast success">
+                <span class="slds-assistive-text">Sucesso</span>
+                <span class="slds-icon_container slds-icon-utility-success slds-m-right_small">
+                    <svg class="slds-icon slds-icon_small" aria-hidden="true"><use xlink:href="#success-icon"></use></svg>
+                </span>
+                <h2>Lead enviado com sucesso! Entraremos em contato em breve.</h2>
+            </div>
+        </div>
+    </main>
+
+    <!-- Ícones inline para compatibilidade (SLDS usa sprite) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+        <symbol id="lead-icon" viewBox="0 0 52 52"><path fill="currentColor" d="M26 2C12.7 2 2 12.7 2 26s10.7 24 24 24 24-10.7 24-24S39.3 2 26 2zm0 44C14.4 46 4 35.6 4 26S14.4 6 26 6s22 10.4 22 22-10.4 22-22 22z"/><path fill="currentColor" d="M26 14c-6.6 0-12 5.4-12 12s5.4 12 12 12 12-5.4 12-12-5.4-12-12-12zm0 20c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/></symbol>
+        <symbol id="success-icon" viewBox="0 0 52 52"><path fill="currentColor" d="M26 2C12.7 2 2 12.7 2 26s10.7 24 24 24 24-10.7 24-24S39.3 2 26 2zm0 44C14.4 46 4 35.6 4 26S14.4 6 26 6s22 10.4 22 22-10.4 22-22 22z"/><path fill="currentColor" d="M18 26l6 6 12-12-3-3-9 9-3-3-3 3z"/></symbol>
+    </svg>
+
+    <script>
+        (function() {
+            var form = document.getElementById('lead-form');
+            var toast = document.getElementById('toast');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                var data = {
+                    nome: document.getElementById('nome').value,
+                    empresa: document.getElementById('empresa').value,
+                    email: document.getElementById('email').value,
+                    telefone: document.getElementById('telefone').value,
+                    origem: document.getElementById('origem').value,
+                    comentarios: document.getElementById('comentarios').value
+                };
+
+                // Aqui você pode:
+                // 1) Enviar para Web-to-Lead do Salesforce (action do form apontando para seu org)
+                // 2) Chamar uma API/ Apex via fetch
+                console.log('Dados do lead:', data);
+
+                toast.hidden = false;
+                form.reset();
+
+                setTimeout(function() {
+                    toast.hidden = true;
+                }, 5000);
+            });
+        })();
+    </script>
+</body>
+</html>

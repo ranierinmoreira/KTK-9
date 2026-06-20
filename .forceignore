@@ -1,0 +1,8 @@
+# Arquivos locais do LWC dev server
+**/jsconfig.json
+**/.eslintrc.json
+
+# Exemplos legados (cópias de referência — o deploy usa force-app/)
+exemplo-apex/**
+exemplo-web/**
+exemplos-didaticos/**

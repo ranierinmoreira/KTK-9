@@ -1,0 +1,10 @@
+﻿[2026-06-18 12:34:12] [CREATE] [8b2a2aba] [force-app/main/default/lwc/studentForm/] LWCs criados: studentList e studentForm | Arquivos: force-app/main/default/lwc/studentList/
+[2026-06-18 12:34:12] [CREATE] [0f27d8ae] [TR TELECOM] Objeto customizado Student__c com campos (Email, Phone, BirthDate, Address, Belt, Notes, RegistrationDate) | Arquivos: force-app/main/default/objects/Student__c/
+[2026-06-18 12:34:13] [UPDATE] [a21d7dfb] [TR TELECOM] Atualizado exemplo-web/README.md com novos caminhos de deploy | Arquivos: exemplo-web/README.md
+[2026-06-18 12:34:13] [UPDATE] [24c1b3ba] [TR TELECOM] Atualizado .gitignore com pastas Salesforce (.sf, .sfdx) | Arquivos: .gitignore
+[2026-06-18 12:34:36] [CREATE] [281b25f1] [TR TELECOM] Projeto Salesforce DX criado | Arquivos: sfdx-project.json, config/project-scratch-def.json, .forceignore
+[2026-06-18 12:34:37] [CREATE] [df84aa0f] [TR TELECOM] Classes Apex em force-app | Arquivos: force-app/main/default/classes/StudentController.cls, force-app/main/default/classes/StudentControllerTest.cls, force-app/main/default/classes/StudentWebController.cls
+[2026-06-18 12:34:37] [CREATE] [ec239f8d] [TR TELECOM] Sistema de log criado | Arquivos: scripts/log-activity.ps1, scripts/show-logs.ps1, scripts/sf-deploy.ps1, logs/README.md
+[2026-06-18 12:34:37] [INSTALL] [7deeffa3] [TR TELECOM] Salesforce CLI instalado globalmente via npm | Arquivos: @salesforce/cli
+[2026-06-18 12:34:37] [INFO] [58ce3aa1] [TR TELECOM] CLI versao 2.139.6 instalada - nenhuma org autenticada ainda
+[2026-06-18 12:34:42] [ERROR] [2de12cd2] [TR TELECOM] Falha no deploy: force-app - No default environment found. Use -o or --target-org to specify an environment. | Arquivos: force-app

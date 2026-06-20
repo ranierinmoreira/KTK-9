@@ -1,0 +1,70 @@
+<template>
+    <lightning-card title="Lista de Alunos de Taekwondo" icon-name="standard:user">
+        
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Carregando..."></lightning-spinner>
+        </template>
+
+        <template if:true={error}>
+            <div class="slds-text-color_error">
+                Erro ao carregar alunos: {error}
+            </div>
+        </template>
+
+        <template if:true={students.data}>
+            <div class="slds-m-around_medium">
+                <template for:each={students.data} for:item="student">
+                    <div key={student.Id} class="student-card slds-box slds-m-bottom_small">
+                        <div class="slds-grid slds-grid_align-spread">
+                            <div class="slds-col">
+                                <h3 class="slds-text-heading_small">{student.Name}</h3>
+                                <p class="slds-text-body_small">
+                                    <lightning-icon icon-name="utility:email" size="x-small"></lightning-icon>
+                                    {student.Email__c}
+                                </p>
+                                <p class="slds-text-body_small">
+                                    <lightning-icon icon-name="utility:phone_portrait" size="x-small"></lightning-icon>
+                                    {student.Phone__c}
+                                </p>
+                            </div>
+                            <div class="slds-col slds-align-middle">
+                                <lightning-badge 
+                                    label={student.Belt__c} 
+                                    class={student.Belt__c}>
+                                </lightning-badge>
+                            </div>
+                        </div>
+                        
+                        <div class="slds-m-top_small">
+                            <lightning-button 
+                                label="Ver Detalhes" 
+                                onclick={handleViewDetails}
+                                data-id={student.Id}
+                                variant="neutral">
+                            </lightning-button>
+                            <lightning-button 
+                                label="Editar" 
+                                onclick={handleEdit}
+                                data-id={student.Id}
+                                variant="brand">
+                            </lightning-button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template if:true={hasNoStudents}>
+            <div class="slds-text-align_center slds-m-around_large">
+                <p>Nenhum aluno cadastrado ainda.</p>
+                <lightning-button 
+                    label="Cadastrar Primeiro Aluno" 
+                    onclick={handleNewStudent}
+                    variant="brand"
+                    class="slds-m-top_medium">
+                </lightning-button>
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

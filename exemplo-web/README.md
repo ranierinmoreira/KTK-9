@@ -21,20 +21,39 @@ Este diretório contém exemplos práticos de como criar sites e interfaces web 
 - **StudentForm.js** - Lógica do formulário
 - **StudentForm.js-meta.xml** - Metadados
 
+#### Página Web Standalone (estilo Salesforce)
+- **SalesforceLeadPage.html** - Página de captação de leads com visual Lightning (SLDS). Pode ser aberta em qualquer navegador ou integrada ao Web-to-Lead do Salesforce.
+
 ## 🚀 Como Usar
 
-### 1. Deploy do Backend (Apex)
+> **Projeto Salesforce configurado:** os arquivos de deploy estão em `force-app/main/default/`.
+> As pastas `exemplo-web/` e `exemplo-apex/` são cópias de referência para estudo.
+
+### 1. Deploy completo (recomendado)
 
 ```bash
-# Deploy da classe Apex
-sf project deploy start --source-dir exemplo-web/StudentWebController.cls
+# Na raiz do projeto KTK-9
+sf org login web --alias minha-org-dev
+sf project deploy start --source-dir force-app
 ```
 
-### 2. Deploy dos Componentes (LWC)
+### 2. Deploy parcial
 
 ```bash
-# Deploy dos componentes LWC
+# Objeto customizado + campos
+sf project deploy start --source-dir force-app/main/default/objects/
+
+# Classes Apex
+sf project deploy start --source-dir force-app/main/default/classes/
+
+# Componentes LWC
 sf project deploy start --source-dir force-app/main/default/lwc/
+```
+
+### 3. Preview local do LWC (sem deploy)
+
+```bash
+sf lightning lwc start
 ```
 
 ### 3. Adicionar Componentes a uma Página
@@ -73,6 +92,14 @@ sf project deploy start --source-dir force-app/main/default/lwc/
 - [Documentação LWC](https://developer.salesforce.com/docs/component-library)
 - [Trailhead: LWC Basics](https://trailhead.salesforce.com/content/learn/modules/lightning-web-components-basics)
 - [Salesforce Sites](https://help.salesforce.com/s/articleView?id=sf.sites_overview.htm)
+
+### 5. Página de Leads (SalesforceLeadPage.html)
+
+- Abra **SalesforceLeadPage.html** diretamente no navegador para ver o formulário de captação de leads no estilo Salesforce.
+- Para integrar ao **Web-to-Lead** do Salesforce:
+  1. No Salesforce: **Setup → Web-to-Lead → Create Web-to-Lead Form**
+  2. Selecione os campos do objeto Lead (First Name, Last Name, Company, Email, etc.)
+  3. Copie a URL de ação do formulário gerado e, no HTML, altere o `<form>` para usar `action="SUA_URL_WEB_TO_LEAD" method="POST"` e adicione os campos ocultos retornados pelo setup.
 
 ## 💡 Próximos Passos
 
